@@ -1,0 +1,1 @@
+{"issues":[{"rule":"javascript:S1481","severity":"MINOR","message":"Remove this unused variable","component":"src/index.js"}]}

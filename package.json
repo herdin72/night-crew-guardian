@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "description": "Night crew for solo maintainers: Omega agents watch a small repo overnight, built with Tirion, SonarQube-gated, honest morning report.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "license": "MIT",
+  "name": "night-crew",
+  "scripts": {
+    "once": "node src/crew.mjs --once",
+    "report": "node src/report.mjs",
+    "start": "node src/crew.mjs",
+    "test": "node --test test/crew.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
