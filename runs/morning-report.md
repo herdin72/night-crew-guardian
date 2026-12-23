@@ -1,3 +1,7 @@
 # Morning report
 
-Morning report. Fine: lodash is at 4.17.20 (latest 4.18.1). Needs a human: README.md claims `npm run serve` and `export to PDF`, which are not supported by package.json or the codebase. Safe Tirion fix: unused variable in `src/index.js` (rule javascript:S1481). Nothing merges before passing SonarQube.
+Morning report: README.md is out of sync with package.json regarding 'export to PDF' and the `serve` script. Lodash is stale (wanted 4.17.20, latest 4.18.1). SonarQube flagged 1 minor unused variable in src/index.js (rule javascript:S1481).
+
+Fine: Nothing is marked purely fine.
+Human needed: README corrections and dependency updates.
+Safe Tirion fix: Removing the unused variable in src/index.js. (No fixes have merged; waiting on the SonarQube quality gate.)
