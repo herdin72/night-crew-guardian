@@ -43,7 +43,13 @@ export function buildPrompt(request) {
 }
 
 export function parseReply(text) {
-  const cleaned = String(text).replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  let cleaned = String(text).trim();
+  if (cleaned.startsWith("```")) {
+    const firstNewline = cleaned.indexOf("\n");
+    cleaned = firstNewline === -1 ? "" : cleaned.slice(firstNewline + 1);
+    if (cleaned.endsWith("```")) cleaned = cleaned.slice(0, -3);
+    cleaned = cleaned.trim();
+  }
   const start = cleaned.indexOf("{");
   const end = cleaned.lastIndexOf("}");
   if (start === -1 || end <= start) return { content: cleaned, toolCalls: [] };
